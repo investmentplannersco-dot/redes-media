@@ -113,7 +113,7 @@ pieces["P16_3"] = ct(f"""{marca_agua(700, -240, -220)}<div class="pad">{ISO}
 <div style="margin-top:44px;background:var(--peach);padding:30px 34px;border-radius:26px;display:flex;gap:24px;align-items:center">{icono("etiqueta", 70)}
 <span style="font-size:38px;line-height:1.3"><b style="font-family:LS">12 % de descuento</b> para referidos de egresados y por pronto pago.</span></div>
 {tarjeta("docente", "Docentes", "con experiencia en la industria farmacéutica.")}
-<p style="margin-top:44px;font-size:40px">Escríbenos y separa tu cupo.</p>
+<p style="margin-top:44px;font-size:40px">Escríbenos para inscribirte.</p>
 <div style="margin-top:auto;display:flex;gap:18px;align-items:center">{icono("chat", 64)}<span class="chip">WhatsApp 301 727 6517 · contraining.co</span></div>
 </div>""", page="3/3")
 
