@@ -80,6 +80,17 @@ Cada lunes se prepara contenido desde el primer día sin contenido programado de
 - Si la tarea programada todavía pide voz en off, prevalece esta instrucción de Joaquín.
 - Los generadores anteriores (`kit/gen_historias_voz_s*.py`) quedan como referencia de diseño de historias.
 
+## Medición de WhatsApp por red (Bitly, desde el 7 de diciembre de 2026)
+
+| Enlace | Dónde va | Abre WhatsApp con el mensaje |
+| --- | --- | --- |
+| bit.ly/contraining-ig-wa | Enlace de la bio de @contrainingfarma | «Hola, vengo del Instagram de Contraining y quiero información» |
+| bit.ly/contraining-li-wa | Publicaciones de LinkedIn sobre Contraining (al final del texto) | «Hola Joaquín, vengo de LinkedIn y quiero información de Contraining» |
+
+- En Instagram los enlaces del texto no se pueden tocar: en los textos se deja el número 301 727 6517 y «enlace en la bio». En las imágenes el número no cambia.
+- IP360 aún no tiene enlace: falta que Joaquín confirme a qué número de WhatsApp deben llegar sus contactos.
+- El lunes se leen los clics de la semana con bitly_get_link_analytics. Un clic no es un contacto confirmado; el mensaje predefinido permite ver en WhatsApp de qué red llegó cada persona.
+
 ## Guiones de video (desde el 8 de diciembre de 2026)
 
 - La tarea programada de los martes (7:23 a. m.) lee el plan semanal más reciente y lo programado en Metricool. Envía a gerencia@contraining.co 4 guiones de 30 a 45 segundos: 2 de Contraining, 1 de IP360 y 1 de LinkedIn.
