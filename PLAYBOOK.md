@@ -86,9 +86,11 @@ Cada lunes se prepara contenido desde el primer día sin contenido programado de
 | --- | --- | --- |
 | bit.ly/contraining-ig-wa | Enlace de la bio de @contrainingfarma | «Hola, vengo del Instagram de Contraining y quiero información» |
 | bit.ly/contraining-li-wa | Publicaciones de LinkedIn sobre Contraining (al final del texto) | «Hola Joaquín, vengo de LinkedIn y quiero información de Contraining» |
+| bit.ly/ip360-ig-wa | Enlace de la bio de @ip360.co | «Hola, vengo del Instagram de IP360 y quiero información» |
+| bit.ly/ip360-li-wa | Publicaciones de LinkedIn sobre IP360 (al final del texto) | «Hola Joaquín, vengo de LinkedIn y quiero información de IP360» |
 
 - En Instagram los enlaces del texto no se pueden tocar: en los textos se deja el número 301 727 6517 y «enlace en la bio». En las imágenes el número no cambia.
-- IP360 aún no tiene enlace: falta que Joaquín confirme a qué número de WhatsApp deben llegar sus contactos.
+- Los cuatro enlaces llevan al WhatsApp 301 727 6517 (confirmado por Joaquín el 7 de diciembre de 2026 también para IP360). En IP360 el llamado a la acción sigue siendo suave: el enlace va al final del texto, sin invitar a comprar nada.
 - El lunes se leen los clics de la semana con bitly_get_link_analytics. Un clic no es un contacto confirmado; el mensaje predefinido permite ver en WhatsApp de qué red llegó cada persona.
 
 ## Guiones de video (desde el 8 de diciembre de 2026)
