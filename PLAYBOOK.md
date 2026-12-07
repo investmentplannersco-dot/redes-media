@@ -80,6 +80,12 @@ Cada lunes se prepara contenido desde el primer día sin contenido programado de
 - Si la tarea programada todavía pide voz en off, prevalece esta instrucción de Joaquín.
 - Los generadores anteriores (`kit/gen_historias_voz_s*.py`) quedan como referencia de diseño de historias.
 
+## Guiones de video (desde el 8 de diciembre de 2026)
+
+- La tarea programada de los martes (7:23 a. m.) lee el plan semanal más reciente y lo programado en Metricool. Envía a gerencia@contraining.co 4 guiones de 30 a 45 segundos: 2 de Contraining, 1 de IP360 y 1 de LinkedIn.
+- Cada guion se ancla en una pieza de la semana y la complementa. Joaquín graba a cámara; no se usa voz sintética.
+- El plan del lunes deja una sección «Ideas para video de la semana» que esa tarea usa.
+
 ## Publicar imágenes y programar
 
 1. Exportar a JPG (calidad 92) en `AAAA-MM-<marca>-semanaN/` dentro de este repositorio; commit y push a `main`.
