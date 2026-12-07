@@ -21,6 +21,17 @@ Lo usa la tarea programada de cada lunes. Idioma de trabajo: español.
 
 Los horarios se ajustan según el análisis del lunes (un solo cambio por marca por semana).
 
+## Prueba de crecimiento: guardados y compartidos (10 al 23 de diciembre de 2026)
+
+Aprobada por Joaquín el 7 de diciembre de 2026. Mientras dure, no aplica la regla de un solo cambio por marca y por semana. La frecuencia se mantiene igual.
+
+- Carruseles de Instagram (las dos cuentas): formato guía de 7 láminas, pensado para guardar. Gancho, checklist o plantilla para responder, cierre y llamado a la acción doble: «Guárdalo» y «Envíaselo a…». Sin datos nuevos: solo preguntas, pasos de método o datos confirmados del PLAYBOOK.
+- Las guías de Contraining salen de preguntas de autoevaluación. Cuando Joaquín comparta temas de su experiencia (errores frecuentes, preguntas de entrevista), se usan esos y se citan como suyos.
+- LinkedIn sigue con infografías de dato y fuente.
+- Reels: contenido adicional (hasta 2 por semana) cuando Joaquín pueda grabarlos, idealmente como reels de prueba (TRIAL_REEL). No reemplazan ninguna pieza.
+- Informe del lunes: agregar guardados ÷ alcance y compartidos ÷ alcance por pieza, y seguidores ganados y perdidos por cuenta (Metricool, IGEV43 e IGEV44). Al cierre (lunes 28 de diciembre), comparar con los carruseles de 3 láminas y decidir si el formato se queda.
+- Línea base, del 8 de octubre al 6 de diciembre de 2026: @contrainingfarma pasó de 394 a 407 seguidores y @ip360.co de 169 a 171. Ningún reel publicado. Guardados en 0 en casi todas las publicaciones.
+
 ## Ventana de cada lunes
 
 Cada lunes se prepara contenido desde el primer día sin contenido programado de cada cuenta hasta el miércoles de la semana siguiente. Consultar primero `getScheduledPosts` de cada marca para no duplicar.

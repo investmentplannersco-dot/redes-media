@@ -197,6 +197,93 @@ pieces["H70"] = st(f"""{deco()}<div style="margin-top:auto">
 <div style="display:flex;gap:18px;margin-top:50px">{caja("docente", "Teoría farmacéutica")}{caja("diana", "Entrenamiento comercial")}</div>
 {CHIP}</div>{END}""")
 
+# ---------- Prueba de dos semanas (aprobada por Joaquín el 7 de diciembre): carruseles guía de 7 láminas ----------
+for k in [k for k in pieces if k.startswith(("P18_", "P19_"))]: del pieces[k]
+
+def pregunta(n, texto):
+    return f"""<div style="background:#FFF8EA;border-radius:30px;padding:40px 40px;margin-top:30px">
+<div style="display:flex;gap:26px;align-items:flex-start"><div class="n" style="font-size:64px;line-height:.9;min-width:90px">{n:02d}</div>
+<div style="font-family:LS;font-weight:600;font-size:48px;line-height:1.12">{texto}</div></div>
+<div style="margin:56px 0 0 116px;border-bottom:3px dashed var(--ash)"></div>
+<div style="margin:56px 0 0 116px;border-bottom:3px dashed var(--ash)"></div>
+<div style="margin:56px 0 16px 116px;border-bottom:3px dashed var(--ash)"></div></div>"""
+def lamina(qs, pg, titulo=""):
+    t = f'<div class="kicker" style="margin-top:40px">{titulo}</div>' if titulo else ""
+    return ct(f"""{franja(24)}<div class="pad">{ISO}{t}<div style="margin-top:20px">{"".join(pregunta(n, q) for n, q in qs)}</div>
+<div class="foot"><span>Guárdalo y respóndelo con calma</span></div></div>""", page=pg)
+def lamina_final(n, q, pg, total):
+    caja = f"""<div style="margin-top:40px;background:var(--peach);border-radius:30px;padding:40px">
+<div class="kicker" style="color:var(--sea)">Tu resultado</div>
+<div style="font-family:LS;font-weight:700;font-size:72px;margin-top:16px">____ de {total}</div>
+<div style="font-size:34px;margin-top:10px">preguntas que respondiste sin dudar.</div></div>"""
+    return ct(f"""{franja(24)}<div class="pad">{ISO}<div style="margin-top:20px">{pregunta(n, q)}</div>{caja}
+<div class="foot"><span>Guárdalo y respóndelo con calma</span></div></div>""", page=pg)
+def portada(kicker, icono_n, titulo, sub, pg):
+    return ct(f"""{marca_agua(820, -260, -240)}{franja(24)}<div class="pad">{LOGO_H}
+<div style="margin-top:110px;display:flex;gap:22px;align-items:center">{sello(icono_n, 96)}<div class="kicker">{kicker}</div></div>
+<h1 style="font-size:104px;margin-top:40px">{titulo}</h1>
+<div class="bar" style="margin-top:50px"></div>
+<h2 style="font-size:52px;margin-top:36px">{sub}</h2>
+<div class="foot"><span>Guárdalo · Desliza →</span></div></div>""", page=pg)
+
+# P18 · Diplomado (checklist) · jueves 10 de diciembre, 18:00
+Q18 = ["¿Por qué quiero trabajar en la industria farmacéutica?",
+       "¿Puedo explicar con mis palabras para qué sirve un medicamento y cómo actúa?",
+       "¿Sé presentar un producto de forma clara y corta?",
+       "¿Qué hago cuando un médico me dice que no tiene tiempo?",
+       "¿Sé escuchar antes de hablar del producto?",
+       "¿Cómo organizaría mi semana si tengo muchos médicos por visitar?",
+       "¿Tengo a alguien que me acompañe a entrar a la industria?"]
+pieces["P18_1"] = portada("Checklist · Visita médica", "lupa", "7 preguntas antes de buscar trabajo como visitador médico", "Respóndelas por escrito. Las que te cuesten te dicen qué preparar.", "1/7")
+pieces["P18_2"] = lamina([(1, Q18[0]), (2, Q18[1])], "2/7")
+pieces["P18_3"] = lamina([(3, Q18[2]), (4, Q18[3])], "3/7")
+pieces["P18_4"] = lamina([(5, Q18[4]), (6, Q18[5])], "4/7")
+pieces["P18_5"] = lamina_final(7, Q18[6], "5/7", 7)
+pieces["P18_6"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:80px;margin-top:44px">Lo que trabaja el Diplomado en Visita Médica</h1>
+<div style="margin-top:24px">
+{tarjeta("docente", "Teoría farmacéutica", "Relacionada con la pregunta 02.")}
+{tarjeta("diana", "Entrenamiento comercial", "Relacionado con las preguntas 03 a 06.")}
+{tarjeta("maletin", "Acompañamiento para la inserción laboral", "Relacionado con la pregunta 07.")}
+</div>{FOOT}</div>""", page="6/7")
+pieces["P18_7"] = ct(f"""{marca_agua(700, -240, -220)}<div class="pad">{ISO}
+<div style="margin-top:60px;display:flex;gap:22px;align-items:center">{sello("calendario", 96)}<div class="kicker">Diplomado en Visita Médica</div></div>
+<h2 style="font-size:60px;margin-top:30px">Inicio: 18 de febrero de 2027</h2>
+<p style="margin-top:20px;font-size:36px">120 horas en 3 meses · Virtual en vivo, lunes a viernes, 7:00 a 9:00 p. m. · $3.110.000 · 12 % de descuento para referidos de egresados y por pronto pago.</p>
+<div class="bar" style="margin-top:44px"></div>
+<p style="margin-top:36px;font-family:LS;font-weight:600;font-size:52px;line-height:1.15">Envíaselo a quien está pensando en entrar a la industria.</p>
+<div style="margin-top:auto;display:flex;gap:18px;align-items:center">{icono("chat", 64)}<span class="chip">WhatsApp 301 727 6517 · contraining.co</span></div>
+</div>""", page="7/7")
+
+# P19 · Laboratorios (checklist para gerentes) · martes 15 de diciembre, 19:00 (hora ajustada)
+Q19 = ["¿Sabes qué pasa en la visita, no solo cuántas se hicieron?",
+       "¿Cada visitador sabe qué se espera de él en cada visita?",
+       "¿Alguien acompaña visitas en campo con regularidad?",
+       "¿Lo que se entrenó se ve en la conversación con el médico?",
+       "¿Tus gerentes de distrito dan retroalimentación después de acompañar?",
+       "¿Mides algo más que la cobertura?",
+       "¿Sabes qué visitador necesita qué entrenamiento?"]
+pieces["P19_1"] = portada("Para laboratorios · Checklist", "grafica", "7 preguntas para revisar el seguimiento de tu fuerza de ventas", "Respóndelas con tu equipo antes del próximo ciclo.", "1/7")
+pieces["P19_2"] = lamina([(1, Q19[0]), (2, Q19[1])], "2/7")
+pieces["P19_3"] = lamina([(3, Q19[2]), (4, Q19[3])], "3/7")
+pieces["P19_4"] = lamina([(5, Q19[4]), (6, Q19[5])], "4/7")
+pieces["P19_5"] = lamina_final(7, Q19[6], "5/7", 7)
+pieces["P19_6"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:80px;margin-top:44px">¿Respondiste «no» a alguna? Trabajamos con laboratorios en:</h1>
+<div style="margin-top:24px">
+{tarjeta("grafica", "Seguimiento", "de la fuerza de ventas.")}
+{tarjeta("diana", "Entrenamiento a la medida", "de tu fuerza de ventas.")}
+{tarjeta("equipo", "Outsourcing", "de fuerzas de ventas.")}
+</div>{FOOT}</div>""", page="6/7")
+pieces["P19_7"] = ct(f"""{marca_agua(700, -240, -220)}<div class="pad">{ISO}
+<h2 style="font-size:60px;margin-top:70px">Con la experiencia de</h2>
+<div style="display:flex;gap:22px;margin-top:44px">{dato("+30", "fuerzas de ventas administradas")}{dato("+27", "años formando visitadores médicos")}</div>
+<div class="bar" style="margin-top:56px"></div>
+<p style="margin-top:40px;font-family:LS;font-weight:600;font-size:54px;line-height:1.15">Envíaselo a tu gerente de distrito.</p>
+<div style="margin-top:auto;display:flex;gap:18px;align-items:center">{icono("chat", 64)}<span class="chip">WhatsApp 301 727 6517 · contraining.co</span></div>
+</div>""", page="7/7")
+
+
 if __name__ == "__main__":
     only = sys.argv[1:] or list(pieces)
     OUT = os.environ["OUT"]; os.makedirs(OUT, exist_ok=True)

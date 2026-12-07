@@ -57,6 +57,63 @@ P["S63"] = st('<div class="mono" style="font-size:34px;color:var(--gris2)">Vivir
 P["S64"] = st('<h1 style="font-size:104px">«Yo llevo las cuentas en la cabeza.»</h1><h1 class="oro" style="font-size:100px;margin-top:50px">¿Y si mañana no estás para explicarlas?</h1>')
 P["S65"] = st(win("cuentas.xls", CUENTAS) + '<h1 style="font-size:92px;margin-top:80px">Lo que no está escrito <span class="oro">no se puede comparar.</span></h1>')
 
+# ---------- Prueba de dos semanas (aprobada por Joaquín el 7 de diciembre): carruseles guía de 7 láminas ----------
+for k in [k for k in P if k.startswith(("I26_", "I27_", "I28_"))]: del P[k]
+def gancho(quote, pregunta_oro, pg):
+    return page(f"""<div class="pad"><div class="mono" style="font-size:30px;color:var(--gris2);margin-top:130px">Nos dijimos:</div><h1 style="font-size:108px;margin-top:20px">{quote}</h1>
+<h1 class="oro" style="font-size:96px;margin-top:50px">{pregunta_oro}</h1>
+{foot("Guárdalo · Desliza →")}</div>""", pg=pg)
+def intro(titulo, sub, pg):
+    return page(f"""<div class="pad" style="justify-content:center"><div class="mono" style="font-size:30px;color:var(--gris2)">checklist.txt</div>
+<h1 style="font-size:92px;margin-top:30px">{titulo}</h1><p style="margin-top:40px;font-size:44px;color:var(--gris2)">{sub}</p>
+<div style="position:absolute;left:88px;right:88px;bottom:96px">{foot("Guárdalo · Desliza →")}</div></div>""", pg=pg)
+def chk(items, pg):
+    filas = "".join(f'<div style="display:flex;gap:34px;align-items:flex-start;border-top:2px solid #333;padding:70px 0"><div style="width:64px;height:64px;flex:none;border:5px solid var(--oro);margin-top:6px"></div><div><div class="mono oro" style="font-size:34px;font-weight:700">{n:02d}</div><div style="font-size:60px;line-height:1.18;font-weight:600;margin-top:10px">{t}</div></div></div>' for n, t in items)
+    return page(f"""<div class="pad"><div style="margin-top:90px">{filas}</div><div style="border-top:2px solid #333"></div>
+{foot("Marca las que puedes responder hoy")}</div>""", pg=pg)
+def cta(frase, pg):
+    return page(f"""<div class="pad" style="justify-content:center"><h1 style="font-size:84px">{frase}</h1>
+<p class="mono" style="margin-top:60px;font-size:36px;line-height:1.6"><span class="oro">[1]</span> Guárdalo y vuelve a responderlo en un mes.<br><span class="oro">[2]</span> Envíaselo a quien lo dice.</p>
+<h1 style="font-size:60px;margin-top:70px">Por eso, esto lo planeo con <span class="oro">IP360.</span></h1>
+<div style="position:absolute;left:88px;right:88px;bottom:96px">{foot()}</div></div>""", pg=pg)
+
+# I26 · Vivir mal · viernes 11 de diciembre, 19:00
+Q26 = ["¿Cuántos meses podrías cubrir tus gastos sin tu ingreso?", "¿Sabes cuánto cuesta un mes en tu casa?",
+       "¿Qué tendrías que vender, y en cuánto tiempo?", "¿Sabes qué cubren hoy tus seguros si no puedes trabajar?",
+       "¿Alguien en tu casa sabe dónde están los papeles?", "¿Cuándo fue la última vez que revisaste esto?"]
+P["I26_1"] = gancho("«Si me pasa algo, vendo el carro.»", "¿En cuánto tiempo?", "1/7")
+P["I26_2"] = intro("6 preguntas para saber si tienes un plan para un imprevisto.", "Si no puedes responderlas hoy, no tienes un plan. Tienes una salida de emergencia.", "2/7")
+P["I26_3"] = chk([(1, Q26[0]), (2, Q26[1])], "3/7")
+P["I26_4"] = chk([(3, Q26[2]), (4, Q26[3])], "4/7")
+P["I26_5"] = chk([(5, Q26[4]), (6, Q26[5])], "5/7")
+P["I26_6"] = cierre(win("plan_b.exe", PLANB) + '<h1 style="font-size:92px;margin-top:70px">Vender a la carrera <span class="oro">no es un plan.</span></h1>', "6/7")
+P["I26_7"] = cta("Un imprevisto no avisa. El plan se hace antes.", "7/7")
+
+# I27 · Vivir mucho · lunes 14 de diciembre, 19:00
+Q27 = ["¿Sabes cuánto necesitarías al mes cuando dejes de trabajar?", "¿Sabes cuántas semanas llevas cotizadas?",
+       "¿Tus hijos saben que cuentas con ellos?", "¿Qué pasa con sus propios planes si te ayudan?",
+       "¿Lo han hablado en voz alta alguna vez?", "¿Qué parte depende solo de ti?"]
+P["I27_1"] = gancho("«Mis hijos me van a ayudar.»", "¿Ya les preguntaste?", "1/7")
+P["I27_2"] = intro("6 preguntas antes de contar con tus hijos para tu retiro.", "Respóndelas tú. Y después, habladas con ellos.", "2/7")
+P["I27_3"] = chk([(1, Q27[0]), (2, Q27[1])], "3/7")
+P["I27_4"] = chk([(3, Q27[2]), (4, Q27[3])], "4/7")
+P["I27_5"] = chk([(5, Q27[4]), (6, Q27[5])], "5/7")
+P["I27_6"] = cierre(win("retiro.txt", RETIRO) + '<h1 style="font-size:88px;margin-top:70px">Si no lo has hablado, no es un plan. <span class="oro">Es un supuesto.</span></h1>', "6/7")
+P["I27_7"] = cta("La pensión no se improvisa.", "7/7")
+
+# I28 · Método · miércoles 16 de diciembre, 19:00 (plantilla)
+def plantilla(lineas, pg, titulo=""):
+    t = f'<h1 style="font-size:64px;margin-top:40px">{titulo}</h1>' if titulo else ""
+    filas = "".join(f'<div style="border-top:2px solid #333;padding:70px 0"><div class="mono oro" style="font-size:34px;font-weight:700">{n:02d}</div><div style="font-size:64px;font-weight:600;margin-top:12px">{l}</div><div class="mono" style="font-size:56px;color:var(--gris2);margin-top:30px">$ ____________</div></div>' for n, l in lineas)
+    return page(f"""<div class="pad">{t}<div style="margin-top:90px">{filas}</div><div style="border-top:2px solid #333"></div>{foot("Escríbelo sin mirar el banco")}</div>""", pg=pg)
+P["I28_1"] = gancho("«Yo llevo las cuentas en la cabeza.»", "¿Cuánto gastaste en noviembre?", "1/7")
+P["I28_2"] = intro("Haz la prueba: escribe estas 6 líneas sin mirar el banco.", "Guárdalo. Es tu plantilla para empezar.", "2/7")
+P["I28_3"] = plantilla([(1, "Ingresos del mes"), (2, "Gastos fijos")], "3/7")
+P["I28_4"] = plantilla([(3, "Gastos variables"), (4, "Deudas: cuota y saldo")], "4/7")
+P["I28_5"] = plantilla([(5, "Lo que separas para imprevistos"), (6, "Lo que separas para el largo plazo")], "5/7")
+P["I28_6"] = cierre(win("cuentas.xls", CUENTAS) + '<h1 style="font-size:88px;margin-top:70px">Lo que no está escrito <span class="oro">no se puede comparar.</span></h1>', "6/7")
+P["I28_7"] = cta("¿En cuál línea te quedaste en blanco? Por ahí empieza el plan.", "7/7")
+
 if __name__ == "__main__":
     only = sys.argv[1:] or list(P)
     OUT = os.environ["OUT"]; os.makedirs(OUT, exist_ok=True)
