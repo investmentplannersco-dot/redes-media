@@ -32,9 +32,9 @@ def chk(items, pg):
     filas = "".join(f'<div style="display:flex;gap:34px;align-items:flex-start;border-top:2px solid #333;padding:70px 0"><div style="width:64px;height:64px;flex:none;border:5px solid var(--oro);margin-top:6px"></div><div><div class="mono oro" style="font-size:34px;font-weight:700">{n:02d}</div><div style="font-size:60px;line-height:1.18;font-weight:600;margin-top:10px">{t}</div></div></div>' for n, t in items)
     return page(f"""<div class="pad"><div style="margin-top:90px">{filas}</div><div style="border-top:2px solid #333"></div>
 {foot("Marca las que puedes responder hoy")}</div>""", pg=pg)
-def cta(frase, pg):
+def cta(frase, pg, guarda="Guárdalo y vuelve a responderlo en un mes."):
     return page(f"""<div class="pad" style="justify-content:center"><h1 style="font-size:84px">{frase}</h1>
-<p class="mono" style="margin-top:60px;font-size:36px;line-height:1.6"><span class="oro">[1]</span> Guárdalo y vuelve a responderlo en un mes.<br><span class="oro">[2]</span> Envíaselo a quien lo dice.</p>
+<p class="mono" style="margin-top:60px;font-size:36px;line-height:1.6"><span class="oro">[1]</span> {guarda}<br><span class="oro">[2]</span> Envíaselo a quien lo dice.</p>
 <h1 style="font-size:60px;margin-top:70px">Por eso, esto lo planeo con <span class="oro">IP360.</span></h1>
 <div style="position:absolute;left:88px;right:88px;bottom:96px">{foot()}</div></div>""", pg=pg)
 
@@ -42,7 +42,7 @@ def cta(frase, pg):
 def plantilla(lineas, pg, titulo=""):
     t = f'<h1 style="font-size:64px;margin-top:40px">{titulo}</h1>' if titulo else ""
     filas = "".join(f'<div style="border-top:2px solid #333;padding:70px 0"><div class="mono oro" style="font-size:34px;font-weight:700">{n:02d}</div><div style="font-size:64px;font-weight:600;margin-top:12px">{l}</div><div class="mono" style="font-size:56px;color:var(--gris2);margin-top:30px">$ ____________</div></div>' for n, l in lineas)
-    return page(f"""<div class="pad">{t}<div style="margin-top:90px">{filas}</div><div style="border-top:2px solid #333"></div>{foot("Escríbelo sin mirar el banco")}</div>""", pg=pg)
+    return page(f"""<div class="pad">{t}<div style="margin-top:90px">{filas}</div><div style="border-top:2px solid #333"></div>{foot("Guárdalo y llénalo antes de gastarla")}</div>""", pg=pg)
 # ---------- Semana 12 ----------
 # Propuesta aplicada (P1): el llamado a enviar sube a la portada de cada guía, además del cierre.
 def gancho2(quote, pregunta_oro, envia, pg):
@@ -51,15 +51,15 @@ def gancho2(quote, pregunta_oro, envia, pg):
 <p class="mono" style="margin-top:56px;font-size:32px;line-height:1.5;color:var(--gris2)"><span class="oro">&gt;</span> Envíaselo a {envia}</p>
 {foot("Guárdalo · Desliza →")}</div>""", pg=pg)
 
-# I29 · Método: la prima antes de recibirla · viernes 18 de diciembre, 19:00 (plantilla)
+# I29 · Método: la prima antes de gastarla · viernes 18 de diciembre, 19:00 (plantilla)
 PRIMA = '<p class="mono" style="font-size:40px;line-height:1.6"><span class="oro">C:\\&gt;</span> abrir prima.xls<br><br>Prima: $____<br>Destino: ya veremos.<br>Estado: sin plan.<span class="cursor"></span></p>'
 P["I29_1"] = gancho2("«La prima es para darme un gusto.»", "¿De cuánto?", "quien ya se la gastó en la cabeza.", "1/7")
-P["I29_2"] = intro("Antes de recibirla, llena estas 6 líneas.", "Guárdalo. Es tu plantilla para la prima.", "2/7")
-P["I29_3"] = plantilla([(1, "La prima que vas a recibir"), (2, "Lo que pagas primero de deudas")], "3/7")
+P["I29_2"] = intro("Antes de gastarla, llena estas 6 líneas.", "Guárdalo. Es tu plantilla para la prima.", "2/7")
+P["I29_3"] = plantilla([(1, "La prima que recibes"), (2, "Lo que pagas primero de deudas")], "3/7")
 P["I29_4"] = plantilla([(3, "Gastos de enero que ya sabes que vienen"), (4, "Lo que separas para imprevistos")], "4/7")
 P["I29_5"] = plantilla([(5, "Lo que separas para el largo plazo"), (6, "El gusto, con número")], "5/7")
 P["I29_6"] = cierre(win("prima.xls", PRIMA) + '<h1 style="font-size:88px;margin-top:70px">Darte un gusto no es el problema. <span class="oro">No saber de cuánto, sí.</span></h1>', "6/7")
-P["I29_7"] = cta("Ahorrar no es planear. Planear es decidir antes de que llegue.", "7/7")
+P["I29_7"] = cta("Ahorrar no es planear. Planear es decidir antes de gastar.", "7/7", "Guárdalo y llénalo antes de gastarla.")
 
 # I30 · Vivir poco: el seguro de la empresa · lunes 21 de diciembre, 19:00 (checklist)
 Q30 = ["¿Sabes por cuánto es?", "¿Sabes quién aparece como beneficiario?",
@@ -85,7 +85,7 @@ P["I31_3"] = chk([(1, Q31[0]), (2, Q31[1])], "3/7")
 P["I31_4"] = chk([(3, Q31[2]), (4, Q31[3])], "4/7")
 P["I31_5"] = chk([(5, Q31[4]), (6, Q31[5])], "5/7")
 P["I31_6"] = cierre(win("nuevo_2027.exe", CIERRE) + '<h1 style="font-size:88px;margin-top:70px">No se arranca de cero. <span class="oro">Se arranca de donde quedaste.</span></h1>', "6/7")
-P["I31_7"] = cta("Un propósito sin números no es un plan.", "7/7")
+P["I31_7"] = cta("Un propósito sin números no es un plan.", "7/7", "Guárdalo y respóndelo antes del 31.")
 
 # Historias 1080x1920 (12:00)
 P["S66"] = st('<div class="mono" style="font-size:34px;color:var(--gris2)">Esta semana llega la prima</div><h1 style="font-size:110px;margin-top:30px">¿Ya sabes cuánto se va a quedar</h1><h1 class="oro" style="font-size:110px;margin-top:20px">y cuánto se va a ir?</h1>')

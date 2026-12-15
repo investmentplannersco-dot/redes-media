@@ -219,10 +219,10 @@ pieces["H72"] = st(f"""{deco()}<div style="margin-top:auto">
 <div style="display:flex;gap:18px;margin-top:44px">{caja("reloj", "Lunes a viernes, 7:00 a 9:00 p. m.")}{caja("calendario", "Inicio: 18 de febrero de 2027")}</div>
 {CHIP}</div>{END}""")
 pieces["H73"] = st(f"""{deco()}<div style="margin-top:auto">
-{kick("enlace", "Para laboratorios")}
-<h1 style="font-size:100px;margin-top:40px">¿Buscas un perfil comercial de alto nivel?</h1>
+{kick("diana", "Para laboratorios")}
+<h1 style="font-size:100px;margin-top:40px">¿Qué habilidad comercial le cuesta más a tu equipo?</h1>
 <div class="bar" style="margin-top:50px"></div>
-<h2 style="font-size:56px;margin-top:40px">Hacemos el enlace entre profesionales comerciales de alto nivel y compañías farmacéuticas.</h2>
+<h2 style="font-size:56px;margin-top:40px">Por ahí empieza un entrenamiento a la medida de tu fuerza de ventas.</h2>
 {CHIP}</div>{END}""")
 pieces["H74"] = st(f"""{deco()}<div style="margin-top:auto">
 {kick("calendario", "Diplomado en Visita Médica")}
