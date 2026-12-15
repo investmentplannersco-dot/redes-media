@@ -204,6 +204,85 @@ pieces["P21_7"] = ct(f"""{marca_agua(700, -240, -220)}<div class="pad">{ISO}
 <div style="margin-top:auto;display:flex;gap:18px;align-items:center">{icono("chat", 64)}<span class="chip">WhatsApp 301 727 6517 · contraining.co</span></div>
 </div>""", page="7/7")
 
+# ---------- Ajuste por feedback del 15 de diciembre: P22 y P23 reemplazan a P20 y P21 (quedan en reserva) ----------
+# Contenido base: carruseles compartidos por Joaquín (01-Entrevistas y 02-Laboratorios), pasados a la marca oficial y a 7 láminas.
+def bloque(rotulo, texto, color="var(--peach)", size=42):
+    return f"""<div style="background:{color};border-radius:30px;padding:40px 44px;margin-top:34px"><div class="kicker" style="color:var(--sea)">{rotulo}</div>
+<div style="font-size:{size}px;line-height:1.32;margin-top:18px">{texto}</div></div>"""
+def paso(n, tema, titulo, bloques, pie, pg):
+    return ct(f"""{franja(24)}<div class="pad">{ISO}
+<div style="display:flex;gap:26px;align-items:center;margin-top:44px"><div class="n" style="font-size:84px;line-height:.9">{n:02d}</div><div class="kicker">{tema}</div></div>
+<h1 style="font-size:78px;margin-top:30px;line-height:1.06">{titulo}</h1>{bloques}
+<div class="foot"><span>{pie}</span></div></div>""", page=pg)
+def casillas(rotulo, items):
+    filas = "".join(f'<div style="display:flex;gap:24px;align-items:center;margin-top:30px"><div style="width:50px;height:50px;flex:none;border:4px solid var(--sea);border-radius:8px;background:#fff"></div><span style="font-size:42px;line-height:1.22">{t}</span></div>' for t in items)
+    return f"""<div style="background:#FFF8EA;border-radius:30px;padding:44px;margin-top:40px"><div class="kicker" style="color:var(--sea)">{rotulo}</div>{filas}</div>"""
+def final(titulo, sub, uno, dos, pg):
+    return ct(f"""{marca_agua(700, -240, -220)}<div class="pad">{ISO}
+<h2 style="font-size:64px;margin-top:70px">{titulo}</h2><p style="margin-top:24px;font-size:40px;line-height:1.35">{sub}</p>
+<div class="bar" style="margin-top:50px"></div>
+<p style="margin-top:44px;font-family:LS;font-weight:600;font-size:54px;line-height:1.15">1. {uno}<br>2. {dos}</p>
+<div style="margin-top:auto;display:flex;gap:18px;align-items:center">{icono("chat", 64)}<span class="chip">WhatsApp 301 727 6517 · contraining.co</span></div>
+</div>""", page=pg)
+
+# P22 · Diplomado: entrevista sin experiencia · jueves 17 de diciembre, 18:00
+PE = "Guárdalo y practícalo en voz alta"
+BL = "#FFF8EA"
+pieces["P22_1"] = portada2("Carrera en la industria farmacéutica", "chat", "¿Sin experiencia en farma?", "3 preguntas de entrevista y cómo responderlas sin inventar experiencia.", "a quien se está preparando para una entrevista.", "1/7")
+pieces["P22_2"] = paso(1, "Explicar", "«Cuéntame de una vez en la que explicaste algo complejo.»",
+    bloque("Cómo responder", "Usa un ejemplo real de trabajo, estudio o práctica. Cuenta qué simplificaste y cómo supiste que te entendieron.")
+    + bloque("Para empezar", "«Tenía que explicarle ____ a ____. Lo simplifiqué así: ____.»", BL), PE, "2/7")
+pieces["P22_3"] = paso(2, "Abrir la visita", "«El médico solo tiene 30 segundos. ¿Qué haces?»",
+    bloque("Cómo responder", "Pide permiso, abre con una pregunta relevante y comparte un solo punto. Si te pide volver después, respeta su tiempo.")
+    + bloque("Para empezar", "«Doctor, ¿me permite una pregunta sobre ____?»", BL), PE, "3/7")
+pieces["P22_4"] = paso(3, "Ganar confianza", "«¿Y si te preguntan algo que no sabes?»",
+    bloque("Cómo responder", "Di que vas a verificarlo. Acuerda cuándo vuelves con la respuesta y cúmplelo.")
+    + bloque("Para empezar", "«Prefiero verificarlo antes de responderle. ¿Le parece si vuelvo el ____?»", BL), PE, "4/7")
+pieces["P22_5"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:84px;margin-top:44px">Ahora, en voz alta.</h1><p style="margin-top:22px;font-size:40px;line-height:1.35">Grábate respondiendo las tres. Después escúchate y marca:</p>
+{casillas("Revisa tu respuesta", ["¿Usé un ejemplo que de verdad viví?", "¿Se entiende sin palabras técnicas?", "¿Respondí la pregunta que me hicieron?", "¿Dije con claridad lo que no sé?"])}
+<div class="foot"><span>{PE}</span></div></div>""", page="5/7")
+pieces["P22_6"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:88px;margin-top:44px">Esto se puede practicar.</h1>
+<h2 style="font-size:48px;margin-top:26px">Diplomado en Visita Médica</h2>
+<div style="margin-top:14px">
+{tarjeta("calendario", "Inicia el 18 de febrero de 2027", "120 horas en 3 meses.")}
+{tarjeta("reloj", "Virtual y en vivo", "Lunes a viernes, de 7:00 a 9:00 p. m.")}
+{tarjeta("diana", "Entrenamiento comercial", "y acompañamiento para la inserción laboral.")}
+</div>{FOOT}</div>""", page="6/7")
+pieces["P22_7"] = final("¿Cuál de las tres te cuesta más?", "Cuéntanos en los comentarios.", "Guárdalo para antes de tu entrevista.", "Envíaselo a quien se está preparando.", "7/7")
+
+# P23 · Laboratorios: ejercicio de entrenamiento · martes 22 de diciembre, 18:00
+PL = "Guárdalo para tu próximo entrenamiento"
+pieces["P23_1"] = portada2("Para laboratorios · Ejercicio", "diana", "¿Por qué todas las visitas suenan igual?", "Un ejercicio para equipos que ya dominan el producto.", "a quien entrena a tu fuerza de ventas.", "1/7")
+pieces["P23_2"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:88px;margin-top:44px">Conocer el producto no basta.</h1>
+<p style="margin-top:30px;font-size:44px;line-height:1.35">El equipo puede saberlo todo y decirle lo mismo a cada médico.</p>
+<h2 style="font-size:50px;margin-top:50px">Qué necesitas para el ejercicio:</h2>
+{casillas("Antes de empezar", ["Un producto que el equipo ya conozca", "Un visitador, alguien que haga de médico y un observador", "Dos intentos con el mismo caso"])}
+<div class="foot"><span>{PL}</span></div></div>""", page="2/7")
+pieces["P23_3"] = paso(1, "Diseña la práctica", "Un caso. Dos médicos. Dos preguntas distintas.",
+    bloque("Médico A", "Quiere revisar la evidencia.", BL) + bloque("Médico B", "Pregunta por el acceso de sus pacientes.", BL)
+    + bloque("La pregunta", "¿Cómo cambia la conversación?"), PL, "3/7")
+pieces["P23_4"] = paso(2, "Cambia la apertura", "Una buena pregunta antes de presentar.",
+    bloque("Primer intento", "El visitador hace la visita como siempre.", BL)
+    + bloque("Segundo intento", "Cambia solo la apertura: escucha primero y elige qué información le sirve a ese médico."), PL, "4/7")
+pieces["P23_5"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<div style="display:flex;gap:26px;align-items:center;margin-top:44px"><div class="n" style="font-size:84px;line-height:.9">03</div><div class="kicker">Da retroalimentación</div></div>
+<h1 style="font-size:78px;margin-top:30px;line-height:1.06">Evalúa tres cosas, no todo el discurso.</h1>
+{casillas("Plantilla del observador", ["¿Escuchó antes de presentar?", "¿Eligió un solo mensaje pertinente?", "¿Dejó acordado un siguiente paso?"])}
+{bloque("Una mejora para la próxima visita", "________________________")}
+<div class="foot"><span>{PL}</span></div></div>""", page="5/7")
+pieces["P23_6"] = ct(f"""{franja(24)}<div class="pad">{ISO}
+<h1 style="font-size:84px;margin-top:44px">¿Lo hacemos con los casos de tu equipo?</h1>
+<div style="margin-top:20px">
+{tarjeta("diana", "Entrenamiento a la medida", "de tu fuerza de ventas.")}
+{tarjeta("lupa", "Seguimiento", "de la fuerza de ventas.")}
+</div>
+<div style="display:flex;gap:22px;margin-top:40px">{dato("+30", "fuerzas de ventas administradas")}{dato("+27", "años formando visitadores médicos")}</div>
+{FOOT}</div>""", page="6/7")
+pieces["P23_7"] = final("Entrena una visita real.", "Si lo quieres aplicar con tu equipo, conversemos.", "Guárdalo para tu próximo entrenamiento.", "Envíaselo a tu gerente de distrito.", "7/7")
+
 # Historias (12:00, todas como imagen)
 pieces["H71"] = st(f"""{deco()}<div style="margin-top:auto">
 {kick("calendario", "Para laboratorios")}
