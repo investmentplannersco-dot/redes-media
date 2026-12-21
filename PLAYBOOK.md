@@ -8,7 +8,7 @@ Lo usa la tarea programada de cada lunes. Idioma de trabajo: español.
 - Exactitud estricta: no inventar datos, cifras, testimonios ni anécdotas de Joaquín. Si algo no se puede verificar, escribir "No puedo confirmar esto" y no publicarlo.
 - Toda cifra en un texto debe venir de los datos confirmados (abajo) o de una fuente verificable citada.
 - Sin emojis. Sin degradados en los diseños (el logo de Contraining se respeta tal cual).
-- Nada se programa en Metricool sin la aprobación explícita de Joaquín en la conversación.
+- Nada se programa en Metricool sin la aprobación explícita de Joaquín en la conversación. Única excepción: las guías de la sección «Reserva aprobada».
 - No usar, nombrar ni describir propuestas a clientes (por ejemplo, la metodología de la propuesta a Altadis). Los servicios se describen en términos generales.
 
 ## Cuentas en Metricool (zona horaria America/Bogota)
@@ -21,16 +21,41 @@ Lo usa la tarea programada de cada lunes. Idioma de trabajo: español.
 
 Los horarios se ajustan según el análisis del lunes (un solo cambio por marca por semana).
 
-## Prueba de crecimiento: guardados y compartidos (10 al 23 de diciembre de 2026)
+## Prueba de crecimiento: guardados y compartidos (10 al 30 de diciembre de 2026)
 
-Aprobada por Joaquín el 7 de diciembre de 2026. Mientras dure, no aplica la regla de un solo cambio por marca y por semana. La frecuencia se mantiene igual.
+Aprobada por Joaquín el 7 de diciembre de 2026 y extendida por él el 21 de diciembre (antes cerraba el 23), porque del 17 al 20 no se publicó nada. Mientras dure, no aplica la regla de un solo cambio por marca y por semana. La frecuencia se mantiene igual.
 
 - Carruseles de Instagram (las dos cuentas): formato guía de 7 láminas, pensado para guardar. Gancho, checklist o plantilla para responder, cierre y llamado a la acción doble: «Guárdalo» y «Envíaselo a…». Sin datos nuevos: solo preguntas, pasos de método o datos confirmados del PLAYBOOK.
 - Las guías de Contraining salen de preguntas de autoevaluación. Cuando Joaquín comparta temas de su experiencia (errores frecuentes, preguntas de entrevista), se usan esos y se citan como suyos.
-- LinkedIn sigue con infografías de dato y fuente.
+- LinkedIn sigue con infografías de dato y fuente. Excepción aprobada el 21 de diciembre: el miércoles 6 de enero de 2027 va una guía en documento PDF de 7 láminas (trato de usted, con fuente en la pieza; `publishImagesAsPDF: true` y `documentTitle`). Se compara el lunes 11 de enero con las infografías de las 4 semanas anteriores: impresiones y reacciones.
 - Reels: contenido adicional (hasta 2 por semana) cuando Joaquín pueda grabarlos, idealmente como reels de prueba (TRIAL_REEL). No reemplazan ninguna pieza.
-- Informe del lunes: agregar guardados ÷ alcance y compartidos ÷ alcance por pieza, y seguidores ganados y perdidos por cuenta (Metricool, IGEV43 e IGEV44). Al cierre (lunes 28 de diciembre), comparar con los carruseles de 3 láminas y decidir si el formato se queda.
+- Informe del lunes: agregar guardados ÷ alcance y compartidos ÷ alcance por pieza, y seguidores ganados y perdidos por cuenta (Metricool, IGEV43 e IGEV44). Al cierre (lunes 4 de enero de 2027), comparar con los carruseles de 3 láminas y decidir si el formato se queda.
 - Línea base, del 8 de octubre al 6 de diciembre de 2026: @contrainingfarma pasó de 394 a 407 seguidores y @ip360.co de 169 a 171. Ningún reel publicado. Guardados en 0 en casi todas las publicaciones.
+
+## Revisión de ortografía y redacción (desde el 21 de diciembre de 2026)
+
+Pedida por Joaquín. Se hace antes de mostrarle cada plan y cubre imágenes, textos y descripciones de imagen.
+
+- Extraer el texto de todas las piezas de los generadores y leerlo completo, además de mirar las imágenes.
+- El punto va fuera de las comillas de cierre: «La pensión llega sola». Nunca «La pensión llega sola.» En un titular que es solo la frase entre comillas, va sin punto.
+- Revisar tildes, signos de apertura, concordancia, comas sobrantes antes de «y» y calcos del inglés (por ejemplo, «demasiado vendedor»).
+- El texto de la imagen, el de la publicación y el del plan deben decir lo mismo.
+
+## Reserva aprobada (desde el 21 de diciembre de 2026)
+
+Joaquín aprobó tener tres guías sin fecha para que ninguna cuenta quede en silencio si el plan de la semana no se aprueba a tiempo. Es la única excepción a «nada se programa sin aprobación».
+
+- Solo se usan guías marcadas «aprobada» en la tabla, aprobadas una por una por Joaquín. Una guía «pendiente» no se programa.
+- El lunes, después de enviar el plan, la sesión deja un recordatorio (`send_later`) para el miércoles a las 17:00 de Bogotá. Si Joaquín no ha respondido, programa las guías aprobadas en los primeros espacios de carrusel libres de su cuenta, desde el jueves, y se lo avisa. Si respondió, no hace nada.
+- Antes de programar una guía, comprobar que sus datos sigan vigentes (precio, fecha de inicio). Al usarla, marcarla «usada» con la fecha y proponer un reemplazo en el siguiente plan.
+
+| Guía | Cuenta | Tema | Estado |
+| --- | --- | --- | --- |
+| R1 | @contrainingfarma | 7 respuestas antes de inscribirte (vence el 18 de febrero de 2027) | pendiente |
+| R2 | @contrainingfarma | 7 preguntas para el plan de formación 2027 (vence el 31 de marzo de 2027) | pendiente |
+| R3 | @ip360.co | «Mi seguro de vida me lo da la empresa» | pendiente |
+
+Imágenes en `reserva/`, textos en `reserva/textos.md`, generador en `kit/gen_reserva.py`.
 
 ## Ventana de cada lunes
 
