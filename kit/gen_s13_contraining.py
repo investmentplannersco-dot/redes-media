@@ -84,6 +84,30 @@ pieces["H80"] = st(f"""{deco()}<div style="margin-top:auto">
 <h2 style="font-size:58px;margin-top:40px">Hoy a las 6:00 p. m. publicamos 7 preguntas para planear tu primer ciclo de 2027.</h2>
 </div>{END}""")
 
+# Corrección de ortografía y redacción (21 de diciembre): el punto no va dentro de las comillas de cierre.
+CORR = [
+    ("L31", "¿Qué le gana<br>el tiempo al médico?", "¿Cómo se gana<br>el tiempo del médico?"),
+    ("L31", "o demasiado vendedor", "o demasiado insistente en vender"),
+    ("L32", "En los fondos privados se retiraron", "En 2025, de los fondos privados se retiraron"),
+    ("L33", "¿A quién le debe<br>un gracias?", "¿A quién le debe<br>las gracias?"),
+    ("L33", "Un gracias preciso dice qué hizo la persona y qué cambió por eso.", "Un agradecimiento preciso dice qué hizo la persona y qué cambió gracias a eso."),
+    ("L34", "Más unidades<br>no es más valor.", "Más unidades no<br>significan más valor."),
+    ("L34", "nacionales ponen", "nacionales aportan"),
+    ("L35", "¿Cuántos mayores<br>tienen pensión?", "¿Cuántos adultos<br>mayores tienen pensión?"),
+    ("L35", "contando los subsidios", "incluidos los subsidios"),
+    ("H72", "virtuales en vivo", "virtuales y en vivo"),
+    ("H78", "una profesión, y a", "una profesión y a"),
+    ("P22_5", "lo que no sé?", "lo que no sabía?"),
+    ("P24_2", "en enero, y por qué", "en enero y por qué"),
+]
+def corregir(d, corr):
+    for k, a, b in corr:
+        assert a in d[k], (k, a)
+        d[k] = d[k].replace(a, b)
+    for k in d:
+        d[k] = d[k].replace(".»", "»")
+corregir(pieces, CORR)
+
 if __name__ == "__main__":
     only = sys.argv[1:] or list(pieces)
     OUT = os.environ["OUT"]; os.makedirs(OUT, exist_ok=True)

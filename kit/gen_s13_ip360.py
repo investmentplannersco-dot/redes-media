@@ -59,6 +59,26 @@ P["S75"] = st('<div class="mono" style="font-size:34px;color:var(--gris2)">28 de
 P["S76"] = st(win("inocente.exe", INOC) + '<h1 style="font-size:100px;margin-top:80px">Si no lo entiendes, <span class="oro">no lo firmes.</span></h1>')
 P["S77"] = st('<h1 style="font-size:112px">«En enero me suben el sueldo.»</h1><h1 class="oro" style="font-size:104px;margin-top:50px">¿Ya sabes a dónde se va a ir?</h1>')
 
+# Corrección de ortografía y redacción (21 de diciembre): el punto no va dentro de las comillas de cierre.
+CORR = [
+    ("I29_2", "checklist.txt", "plantilla.txt"),
+    ("I29_3", "Lo que pagas primero de deudas", "Las deudas que pagas primero"),
+    ("I29_3", "antes de gastarla", "antes de gastar la prima"),
+    ("I29_4", "antes de gastarla", "antes de gastar la prima"),
+    ("I29_5", "antes de gastarla", "antes de gastar la prima"),
+    ("I29_7", "antes de gastarla", "antes de gastar la prima"),
+    ("I31_5", "¿Qué decidiste en enero que no cumpliste?", "¿Qué decidiste en enero y no cumpliste?"),
+    ("I33_1", "6 frases de plata que", "6 frases sobre la plata que"),
+    ("I33_7", "que te digan una.", "que te digan una de estas."),
+]
+def corregir(d, corr):
+    for k, a, b in corr:
+        assert a in d[k], (k, a)
+        d[k] = d[k].replace(a, b)
+    for k in d:
+        d[k] = d[k].replace(".»", "»")
+corregir(P, CORR)
+
 if __name__ == "__main__":
     only = sys.argv[1:] or list(P)
     OUT = os.environ["OUT"]; os.makedirs(OUT, exist_ok=True)
